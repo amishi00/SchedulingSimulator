@@ -14,6 +14,12 @@ class Job:
         return job.remaining
 
 
+class SimpleJob:
+    def __init__(self, id: int, age: float):
+        self.id = id
+        self.age = age
+
+
 class Queue:
     def __init__(self, policy_type:str, curr_size: int, waiting: list[Job], running:Job, size_limit:float, smallest_age_job:Job):
         self.policy_type = policy_type

@@ -57,13 +57,15 @@ class SnapshotVisualizer:
                  initial_ages: list[float]):
         self.rank_function = rank_function
         self._snapshots: list[list[float]] = [list(initial_ages)]
+        self._event_labels: list[str] = ["Initial state"]
         self._current_idx = 0
 
     # -- public API ----------------------------------------------------------
 
-    def add_snapshot(self, ages: list[float]):
+    def add_snapshot(self, ages: list[float], event_label: str = ""):
         """Queue another snapshot of job ages to display."""
         self._snapshots.append(list(ages))
+        self._event_labels.append(event_label)
 
     def show(self):
         """Open the interactive matplotlib window."""
@@ -154,8 +156,11 @@ class SnapshotVisualizer:
             ax.set_xlim(-0.5, 5)
 
         # Info text
+        label = self._event_labels[self._current_idx]
+        event_line = f"Event: {label}\n" if label else ""
         self._info_text.set_text(
             f"Snapshot: {self._current_idx + 1} / {len(self._snapshots)}\n"
+            f"{event_line}"
             f"Jobs: {len(ages)}")
 
         self._fig.canvas.draw_idle()
