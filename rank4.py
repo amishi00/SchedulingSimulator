@@ -3,6 +3,7 @@ from scipy.optimize import bisect
 import job_queue
 from scipy.optimize import bisect
 
+#Computes the total time needed for ALL jobs to reach a given rank.
 def total_time_to_rank(rank, rank_data_list, jobs):
     """Total time for all jobs to reach rank, summed across jobs."""
     total = 0
